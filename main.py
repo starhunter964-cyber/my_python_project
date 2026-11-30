@@ -66,7 +66,8 @@ def show_menu():
     print("4. View teams and update payments")
     print("5. View financial summary")
     print("6. Run entry fee simulation")
-    print("7. Display charts")
+    print("7. Display charts (Week 4)")
+    print("9. Registration report")
     print("8. Save and exit")
 
 
@@ -255,11 +256,60 @@ def financial_summary():
     print("Balance based on fees collected: $" + format(current_balance, ".2f"))
 
 
+
+
+def registration_report():
+    print("\n--- Glacier Esports Registration Report ---")
+    if len(teams) == 0:
+        print("No team registrations have been recorded yet.")
+        return
+
+    total_teams = len(teams)
+    paid_teams = 0
+    collected = 0.0
+    total_players = 0
+    most_teams = 0
+    top_tournament = "None"
+
+    for team in teams:
+        total_players = total_players + team["players"]
+        if team["paid"] == "Yes":
+            paid_teams = paid_teams + 1
+            collected = collected + tournaments[team["tournament_id"]]["entry_fee"]
+
+    print("Teams registered:", total_teams)
+    print("Teams paid:", paid_teams)
+    print("Total players:", total_players)
+    print("Collected entry fees: $" + format(collected, ".2f"))
+    print("Average players per team:", format(total_players / total_teams, ".2f"))
+    print("Payment rate:", format(paid_teams / total_teams * 100, ".1f") + "%")
+    print("\nRegistrations by tournament:")
+
+    for tournament_id in tournaments:
+        count = 0
+        paid_count = 0
+        amount = 0.0
+        for team in teams:
+            if team["tournament_id"] == tournament_id:
+                count = count + 1
+                if team["paid"] == "Yes":
+                    paid_count = paid_count + 1
+                    amount = amount + tournaments[tournament_id]["entry_fee"]
+        print(tournament_id, "-", tournaments[tournament_id]["game"],
+              "| Registered:", count, "| Paid:", paid_count,
+              "| Collected: $" + format(amount, ".2f"))
+        if count > most_teams:
+            most_teams = count
+            top_tournament = tournament_id
+
+    print("Top tournament by registrations:", top_tournament,
+          "(" + str(most_teams) + " teams)")
+
 def main():
     load_data()
     while True:
         show_menu()
-        choice = input("Choose an option (1-8): ").strip()
+        choice = input("Choose an option (1-9): ").strip()
         if choice == "1":
             view_tournaments()
         elif choice == "2":
@@ -274,12 +324,14 @@ def main():
             print("Entry fee simulation will be added in a later week.")
         elif choice == "7":
             print("Charts will be added in a later week.")
+        elif choice == "9":
+            registration_report()
         elif choice == "8":
             save_data()
             print("Tournament details and team registrations saved. Goodbye!")
             break
         else:
-            print("Invalid menu option. Please choose 1 through 8.")
+            print("Invalid menu option. Please choose 1 through 9.")
 
 
 main()
