@@ -1,7 +1,8 @@
-# Glacier Esports Tournament Manager - Week 4
+# Glacier Esports Tournament Manager - Week 5
 # Run this file to open the app.
 import tournament
 import reports
+import simulation
 
 
 def show_menu():
@@ -11,7 +12,7 @@ def show_menu():
     print("3. Register a team")
     print("4. View teams and update payments")
     print("5. View financial summary")
-    print("6. Run entry fee simulation (later week)")
+    print("6. Run entry fee simulation")
     print("7. Display charts")
     print("8. Save and exit")
     print("9. Registration report")
@@ -33,7 +34,7 @@ def main():
         elif choice == "5":
             tournament.financial_summary()
         elif choice == "6":
-            print("Entry fee simulation will be added in a later week.")
+            simulation.run_simulation()
         elif choice == "7":
             reports.create_charts()
         elif choice == "8":
