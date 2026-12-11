@@ -1,4 +1,4 @@
-# Glacier Esports Tournament Manager - Week 5
+# Glacier Esports Tournament Manager 
 # Run this file to open the app.
 import tournament
 import reports
