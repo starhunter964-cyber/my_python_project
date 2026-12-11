@@ -1,3 +1,20 @@
 tournament_id,team_id,team_name,players,paid
 RL001,T001,Griz Guardians,3,Yes
 RL001,T002,Clark Fork Crew,3,No
+RL001,T003,GAMERS,3,Yes
+RL001,T004,Shadow Hunters,3,No
+RL001,T005,Pixel Warriors,3,Yes
+RL001,T006,Code Crushers,3,Yes
+VAL001,T007,Valor Vanguards,3,No
+VAL001,T008,Elite Enforcers,3,Yes  
+VAL001,T009,Phantom Phantoms,3,Yes
+VAL001,T010,Stealth Strikers,3,No  
+VAL001,T011,Digital Defenders,3,Yes
+VaL001,T012,Quantum Quests,3,Yes
+VAL001,T013,Neon Ninjas,3,No
+VaL001,T014,Pixel Predators,3,Yes
+RL002,T015,Code Commanders,3,Yes
+RL002,T016,Shadow Stalkers,3,No
+RL002,T017,Phantom Phantoms,3,Yes
+RL002,T018,Digital Defenders,3,Yes
+RL002,T019,Quantum Quests,3,No
